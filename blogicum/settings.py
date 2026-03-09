@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     'pages',
     'contest',
     'django_bootstrap5',
+    
 ]
 
 MIDDLEWARE = [
