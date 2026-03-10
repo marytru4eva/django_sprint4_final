@@ -146,4 +146,6 @@ dmypy.json
 .mypy_cache
 
 # папки со статикой и медиа
-media/
+media/*.bak
+*.bak2
+*.bak3
