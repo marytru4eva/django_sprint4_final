@@ -1,5 +1,5 @@
 from pathlib import Path
-from pathlib import Path
+import os
 import sys
 # import os
 
@@ -30,7 +30,8 @@ INSTALLED_APPS = [
     'pages',
     'contest',
     'django_bootstrap5',
-    
+    'drf_yasg',
+
 ]
 
 MIDDLEWARE = [
@@ -50,7 +51,7 @@ TEMPLATES_DIR = BASE_DIR / 'templates'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [TEMPLATES_DIR],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -98,9 +99,8 @@ USE_L10N = True
 USE_TZ = True
 
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [
-    BASE_DIR / 'static_dev',
-]
+STATICFILES_DIRS = [BASE_DIR / 'static_dev']
+STATIC_ROOT = BASE_DIR / 'static'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -112,3 +112,10 @@ STATICFILES_DIRS = [
 ]
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# Настройки для drf-yasg
+
+import sys
+if 'drf_yasg' in sys.modules:
+    import drf_yasg
+    TEMPLATES[0]['DIRS'] += [os.path.join(drf_yasg.__path__[0], 'templates', 'drf-yasg')]
+    STATICFILES_DIRS += [os.path.join(drf_yasg.__path__[0], 'static')]
